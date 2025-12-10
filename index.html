@@ -1,0 +1,1257 @@
+<html><head></head><body>
+    
+    
+    
+
+    <div class="search-block" id="s-block" style=" display: none;">
+        <label for="search-field" class="w-100 mb-0">
+            <input type="text" class="form-control" id="search-field" onkeypress="keypressInBox(event)" placeholder="Ketik Nama Sekolah / NPSN">
+            <button onclick="yukcari()" class="search-ok">Cari</button>
+        </label>
+        <span onclick="tutupsearch()" class="search-close">×</span>
+    </div>
+
+    <div class="submobile" id="imenu" style="display: none;">
+    </div>
+
+    <div class="submobile2" id="imenu2" style="display: none; font-size:14px !important;">
+        <table>
+            <tbody><tr style="background-color:#abc;color:white;">
+                <td>
+                    &nbsp;Operator Sekolah                </td>
+            </tr>
+            <tr>
+                <td>
+                    <a href="https://karakter.data.kemendikdasmen.go.id/admin/daftar_responden">Daftar Responden</a>
+                </td>
+            </tr>
+            <tr>
+                <td>
+                    <a href="https://karakter.data.kemendikdasmen.go.id/login/logout">Keluar</a>
+                </td>
+            </tr>
+        </tbody></table>
+    </div>
+
+    <!-- dbo.app untuk local 4cade60a-2f9f-4946-8839-a4df754b1621 -->
+    <!-- dbo.app untuk referensi.data D1D21323-6C8F-4F30-A005-3FA5DECA4C05 -->
+
+    <style>
+    .containers {
+        max-width: 900px;
+        margin: 40px auto;
+        background: #f9fafb;
+        border-radius: 16px;
+        padding: 30px;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+        font-family: 'Calibri', 'Gill Sans MT', 'Trebuchet MS', sans-serif;
+        font-size: 14px;
+        color: #222;
+    }
+
+    header {
+        text-align: center;
+        margin-bottom: 20px;
+    }
+
+    header h1 {
+        color: #245edd;
+        margin-bottom: 5px;
+    }
+
+    header p {
+        margin: 2px 0;
+        color: #555;
+    }
+
+    .kode-box {
+        background: #e8f0fe;
+        border: 2px solid #245edd;
+        border-radius: 12px;
+        padding: 10px 20px;
+        text-align: center;
+        margin-bottom: 25px;
+    }
+
+    .kode-box .label {
+        font-size: 14px;
+        color: #333;
+    }
+
+    .kode-box .kode {
+        font-size: 18px;
+        font-weight: bold;
+        color: #245edd;
+        letter-spacing: 1px;
+    }
+
+    h2 {
+        margin-top: 30px;
+        color: #245edd;
+        border-bottom: 2px solid #245edd33;
+        padding-bottom: 5px;
+    }
+
+    table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 10px;
+    }
+
+    th,
+    td {
+        border: 1px solid #ddd;
+        padding: 10px 12px;
+        text-align: left;
+    }
+
+    th {
+        background: #245edd;
+        color: white;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+    }
+
+    tr:nth-child(even) {
+        background: #f3f6fa;
+    }
+
+    tr:hover {
+        background: #e8f0fe;
+    }
+
+    a {
+        color: #245edd;
+        text-decoration: none;
+        font-weight: 500;
+    }
+
+    a:hover {
+        text-decoration: underline;
+    }
+
+    .footer {
+        margin-top: 30px;
+        text-align: center;
+        font-size: 13px;
+        color: #666;
+    }
+
+    table th:first-child,
+    table td:first-child {
+        width: 60px;
+        text-align: center;
+    }
+
+    table th:nth-child(3),
+    table td:nth-child(3),
+    table th:nth-child(4),
+    table td:nth-child(4) {
+        text-align: center;
+    }
+
+    .alert {
+        padding: 14px 20px;
+        background: #d5f9f8ff;
+        border: 1px solid #10a8b9ff;
+        border-radius: 10px;
+        margin-bottom: 20px;
+        color: #065e5fff;
+        font-size: 15px;
+    }
+
+    /* ========== MODAL UMUM ========== */
+    .modal-overlay {
+        display: none;
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0, 0, 0, 0.45);
+        justify-content: center;
+        align-items: center;
+        z-index: 9999;
+    }
+
+    .modal-box {
+        background: #fff;
+        border-radius: 16px;
+        padding: 32px 28px;
+        width: 420px;
+        box-shadow: 0 6px 24px rgba(0, 0, 0, 0.25);
+        text-align: center;
+        animation: muncul 0.25s ease-out;
+    }
+
+    .modal-box h3 {
+        color: #245edd;
+        margin-top: 0;
+        margin-bottom: 18px;
+        font-size: 20px;
+        font-weight: 700;
+    }
+
+    .modal-content {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        margin-bottom: 25px;
+        font-size: 18px;
+        line-height: 1.3;
+        padding: 18px 20px;
+        border: 1px solid #dce3f2;
+        border-radius: 10px;
+        background: #f9fbff;
+        box-shadow: inset 0 0 8px rgba(36, 94, 221, 0.03);
+    }
+
+    .modal-content span {
+        display: block;
+        color: #222;
+        font-weight: 600;
+        font-size: 19px;
+        margin-top: 2px;
+    }
+
+    .modal-label {
+        color: #667;
+        font-size: 15px;
+        letter-spacing: 0.2px;
+    }
+
+    /* Tombol area */
+    .modal-btn-area {
+        display: flex;
+        justify-content: center;
+        gap: 12px;
+    }
+
+    .modal-btn {
+        font-size: 15px;
+        padding: 8px 16px;
+        border: none;
+        border-radius: 6px;
+        cursor: pointer;
+        transition: all 0.2s ease;
+    }
+
+    .btn-batal {
+        background: #ccc;
+        color: #222;
+    }
+
+    .btn-batal:hover {
+        background: #b5b5b5;
+    }
+
+    .btn-lanjut {
+        background: #245edd;
+        color: white;
+        font-weight: 600;
+    }
+
+    .btn-lanjut:hover {
+        background: #1d4fb3;
+    }
+
+
+    /* --------------- KONFIRMASI -----------------*/
+    #modal-konfirmasi {
+        display: none;
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0, 0, 0, 0.45);
+        justify-content: center;
+        align-items: center;
+        z-index: 9999;
+        font-family: Calibri, sans-serif;
+    }
+
+    #modal-konfirmasi .modal-box {
+        background: #ffffff;
+        border-radius: 16px;
+        padding: 32px 28px;
+        width: 420px;
+        box-shadow: 0 6px 24px rgba(0, 0, 0, 0.25);
+        text-align: center;
+        animation: muncul 0.25s ease-out;
+    }
+
+    #modal-konfirmasi h3 {
+        color: #245edd;
+        margin-top: 0;
+        margin-bottom: 18px;
+        font-size: 20px;
+        font-weight: 700;
+    }
+
+    /* --- isi konten --- */
+    #modal-konfirmasi .modal-content {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        margin-bottom: 25px;
+        font-size: 18px;
+        line-height: 1.3;
+        padding: 18px 20px;
+        border: 1px solid #dce3f2;
+        border-radius: 10px;
+        background: #f9fbff;
+        box-shadow: inset 0 0 8px rgba(36, 94, 221, 0.03);
+    }
+
+    #modal-konfirmasi .modal-content span {
+        display: block;
+        color: #222;
+        font-weight: 600;
+        font-size: 19px;
+        margin-top: 2px;
+    }
+
+    #modal-konfirmasi .label {
+        color: #667;
+        font-size: 15px;
+        font-weight: normal;
+        letter-spacing: 0.2px;
+    }
+
+    /* --- tombol area --- */
+    #modal-konfirmasi .btn-area {
+        display: flex;
+        justify-content: center;
+        gap: 12px;
+    }
+
+    #modal-konfirmasi button {
+        font-size: 15px;
+        padding: 8px 16px;
+        border: none;
+        border-radius: 6px;
+        cursor: pointer;
+        transition: all 0.2s ease;
+    }
+
+    #modal-konfirmasi #btn-batal {
+        background: #ccc;
+        color: #222;
+    }
+
+    #modal-konfirmasi #btn-batal:hover {
+        background: #b5b5b5;
+    }
+
+    #modal-konfirmasi #btn-lanjut {
+        background: #245edd;
+        color: white;
+        font-weight: 600;
+    }
+
+    #modal-konfirmasi #btn-lanjut:hover {
+        background: #1d4fb3;
+    }
+
+    /* --- tambahan konfirmasi identitas --- */
+    #modal-konfirmasi .konfirmasi-teks {
+        font-size: 15px;
+        color: #444;
+        margin-top: 10px;
+        margin-bottom: 15px;
+        line-height: 1.5;
+        text-align: left;
+    }
+
+    #modal-konfirmasi .cekbox-area {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        margin-bottom: 22px;
+        font-size: 15px;
+        color: #333;
+    }
+
+    #modal-konfirmasi .cekbox-area input[type="checkbox"] {
+        width: 18px;
+        height: 18px;
+        cursor: pointer;
+        accent-color: #245edd;
+    }
+
+    #modal-konfirmasi #btn-lanjut:disabled {
+        background: #a8b5d9;
+        cursor: not-allowed;
+    }
+
+    @keyframes muncul {
+        from {
+            transform: translateY(20px);
+            opacity: 0;
+        }
+
+        to {
+            transform: translateY(0);
+            opacity: 1;
+        }
+    }
+
+    .jadwal-info {
+        border: 1px solid #68a1ebff;
+        /* warna fokus utama */
+        border-radius: 12px;
+        background: linear-gradient(to right, #f0f7ff, #ffffff);
+        padding: 15px 20px;
+        margin: 25px auto;
+        max-width: 600px;
+        text-align: center;
+        font-size: 15px;
+        font-weight: 500;
+        color: #1a237e;
+        box-shadow: 0 3px 8px rgba(26, 115, 232, 0.15);
+        transition: all 0.3s ease;
+    }
+
+    .jadwal-info:hover {
+        /* box-shadow: 0 6px 12px rgba(26, 115, 232, 0.25); */
+    }
+
+    .jadwal-info strong {
+        font-weight: 600;
+        color: #0d47a1;
+    }
+
+    .jadwal-info div {
+        line-height: 1.6;
+    }
+
+    /* Responsif: jika layar kecil */
+    @media (max-width: 480px) {
+        .jadwal-info {
+            font-size: 14px;
+            padding: 10px 15px;
+        }
+
+        .jadwal-info span.separator {
+            display: block;
+            margin: 4px 0;
+        }
+
+        .containers {
+            padding: 10px;
+        }
+
+        .alert {
+            padding: 8px;
+        }
+    }
+
+    .btn-disabled {
+        background: #ccc;
+        color: #666;
+        padding: 6px 10px;
+        border-radius: 6px;
+        font-size: 12px;
+        cursor: not-allowed;
+        border: none;
+    }
+
+    .btn-kepsek {
+        cursor: pointer;
+        /* default: bisa diklik */
+    }
+
+    .btn-kepsek.disabled {
+        cursor: not-allowed;
+        pointer-events: none;
+        opacity: 0.7;
+    }
+
+    .update_tgl {
+        display: flex;
+        justify-content: flex-end;
+        margin-bottom: 12px;
+    }
+
+    .info_update {
+        background: #f9fbff;
+        border: 1px solid #dce8ff;
+        padding: 8px 12px;
+        border-radius: 10px;
+        color: #245edd;
+        font-weight: 600;
+    }
+</style>
+
+<div class="containers">
+    
+    <div style="margin-bottom: 15px; text-align: left;">
+        <a href="https://karakter.data.kemendikdasmen.go.id/" style="display: inline-flex; align-items: center; gap: 6px; 
+              background: #245edd; color: #fff; padding: 8px 14px;
+              border-radius: 8px; text-decoration: none; font-weight: 600;
+              transition: background 0.2s;">
+            ← Kembali
+        </a>
+    </div>
+
+
+    <header>
+        <h1>SMAN 1 LUBAI ULU</h1>
+        <p><strong>Provinsi:</strong> Prov. Sumatera Selatan</p>
+        <p><strong>Kabupaten/Kota:</strong> Kab. Muara Enim</p>
+    </header>
+
+    <div class="jadwal-info">
+        <div>
+                            <span>Tanggal Pelaksanaan Survei:
+                    9 November 2025 00:00 - 12 Desember 2025 00:00                </span>
+                    </div>
+    </div>
+
+                        <div class="alert">
+                <strong>Selamat datang!</strong> Anda terdaftar sebagai <b>Siswa</b> di sekolah ini.
+                <p style="margin-top:20px">Catatan:
+                    <br>Pengisian instrumen survei ini diisi oleh siswa sesuai dengan daftar nama di bawah ini dan tidak dapat diwakilkan oleh orang lain.
+                </p>
+            </div>
+
+            <div style="display: none;">
+                                <div class="update_tgl">
+                                            <div class="info_update">Update Pengisian Tanggal: -</div>
+                                    </div>
+            </div>
+
+            <h2>Daftar Responden Siswa</h2>
+
+                            <table>
+                    <thead>
+                        <tr>
+                            <th>No</th>
+                            <th>Nama</th>
+                            <th>Tingkat</th>
+                            <th>Tautan Form</th>
+                            <th>Status Pengisian</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                                                    <tr>
+                                <td>1</td>
+                                <td>DARIN FAWNIA SALSABILA</td>
+                                <td>Kelas 10</td>
+                                <td>
+                                <a href="#" class="btn-open-form-siswa" data-nama="DARIN FAWNIA SALSABILA" data-tingkat="Kelas 10" data-link="https://docs.google.com/forms/d/e/1FAIpQLSdcWCN7DA46NkGs-EvXSSJNJVkxsg2MQWzAAR53jNuX0jU69A/viewform?usp=sf_link&amp;entry.91861699=DARIN+FAWNIA+SALSABILA&amp;entry.851575806=10646147&amp;entry.664715575=Perempuan&amp;entry.1823044574=Islam&amp;entry.1842700653=0104247915&amp;entry.1775251487=Kab.+Muara+Enim+-+Prov.+Sumatera+Selatan" data-sekolah="SMAN 1 LUBAI ULU">
+                                    Buka Form
+                                </a></td>
+                                <td style="text-align:center;">
+                                    <span title="Belum" style="color:red;font-size:18px;font-weight:700;">❌</span>                                </td>
+                            </tr>
+                                                    <tr>
+                                <td>2</td>
+                                <td>FERARI YOGA PRATAMA</td>
+                                <td>Kelas 10</td>
+                                <td>
+                                <a href="#" class="btn-open-form-siswa" data-nama="FERARI YOGA PRATAMA" data-tingkat="Kelas 10" data-link="https://docs.google.com/forms/d/e/1FAIpQLSdcWCN7DA46NkGs-EvXSSJNJVkxsg2MQWzAAR53jNuX0jU69A/viewform?usp=sf_link&amp;entry.91861699=FERARI+YOGA+PRATAMA&amp;entry.851575806=10646147&amp;entry.664715575=Laki-laki&amp;entry.1823044574=Islam&amp;entry.1842700653=0105218172&amp;entry.1775251487=Kab.+Muara+Enim+-+Prov.+Sumatera+Selatan" data-sekolah="SMAN 1 LUBAI ULU">
+                                    Buka Form
+                                </a></td>
+                                <td style="text-align:center;">
+                                    <span title="Belum" style="color:red;font-size:18px;font-weight:700;">❌</span>                                </td>
+                            </tr>
+                                                    <tr>
+                                <td>3</td>
+                                <td>FINA RAMADANI</td>
+                                <td>Kelas 10</td>
+                                <td>
+                                <a href="#" class="btn-open-form-siswa" data-nama="FINA RAMADANI" data-tingkat="Kelas 10" data-link="https://docs.google.com/forms/d/e/1FAIpQLSdcWCN7DA46NkGs-EvXSSJNJVkxsg2MQWzAAR53jNuX0jU69A/viewform?usp=sf_link&amp;entry.91861699=FINA+RAMADANI&amp;entry.851575806=10646147&amp;entry.664715575=Perempuan&amp;entry.1823044574=Islam&amp;entry.1842700653=0106674629&amp;entry.1775251487=Kab.+Muara+Enim+-+Prov.+Sumatera+Selatan" data-sekolah="SMAN 1 LUBAI ULU">
+                                    Buka Form
+                                </a></td>
+                                <td style="text-align:center;">
+                                    <span title="Belum" style="color:red;font-size:18px;font-weight:700;">❌</span>                                </td>
+                            </tr>
+                                                    <tr>
+                                <td>4</td>
+                                <td>GEA SAPUTRI</td>
+                                <td>Kelas 10</td>
+                                <td>
+                                <a href="#" class="btn-open-form-siswa" data-nama="GEA SAPUTRI" data-tingkat="Kelas 10" data-link="https://docs.google.com/forms/d/e/1FAIpQLSdcWCN7DA46NkGs-EvXSSJNJVkxsg2MQWzAAR53jNuX0jU69A/viewform?usp=sf_link&amp;entry.91861699=GEA+SAPUTRI&amp;entry.851575806=10646147&amp;entry.664715575=Perempuan&amp;entry.1823044574=Islam&amp;entry.1842700653=0101964674&amp;entry.1775251487=Kab.+Muara+Enim+-+Prov.+Sumatera+Selatan" data-sekolah="SMAN 1 LUBAI ULU">
+                                    Buka Form
+                                </a></td>
+                                <td style="text-align:center;">
+                                    <span title="Belum" style="color:red;font-size:18px;font-weight:700;">❌</span>                                </td>
+                            </tr>
+                                                    <tr>
+                                <td>5</td>
+                                <td>KHAIRUL CHANDRA</td>
+                                <td>Kelas 10</td>
+                                <td>
+                                <a href="#" class="btn-open-form-siswa" data-nama="KHAIRUL CHANDRA" data-tingkat="Kelas 10" data-link="https://docs.google.com/forms/d/e/1FAIpQLSdcWCN7DA46NkGs-EvXSSJNJVkxsg2MQWzAAR53jNuX0jU69A/viewform?usp=sf_link&amp;entry.91861699=KHAIRUL+CHANDRA&amp;entry.851575806=10646147&amp;entry.664715575=Laki-laki&amp;entry.1823044574=Islam&amp;entry.1842700653=0168935939&amp;entry.1775251487=Kab.+Muara+Enim+-+Prov.+Sumatera+Selatan" data-sekolah="SMAN 1 LUBAI ULU">
+                                    Buka Form
+                                </a></td>
+                                <td style="text-align:center;">
+                                    <span title="Belum" style="color:red;font-size:18px;font-weight:700;">❌</span>                                </td>
+                            </tr>
+                                                    <tr>
+                                <td>6</td>
+                                <td>MERA AININA ADZRO ALYANI</td>
+                                <td>Kelas 10</td>
+                                <td>
+                                <a href="#" class="btn-open-form-siswa" data-nama="MERA AININA ADZRO ALYANI" data-tingkat="Kelas 10" data-link="https://docs.google.com/forms/d/e/1FAIpQLSdcWCN7DA46NkGs-EvXSSJNJVkxsg2MQWzAAR53jNuX0jU69A/viewform?usp=sf_link&amp;entry.91861699=MERA+AININA+ADZRO+ALYANI&amp;entry.851575806=10646147&amp;entry.664715575=Perempuan&amp;entry.1823044574=Islam&amp;entry.1842700653=3100081167&amp;entry.1775251487=Kab.+Muara+Enim+-+Prov.+Sumatera+Selatan" data-sekolah="SMAN 1 LUBAI ULU">
+                                    Buka Form
+                                </a></td>
+                                <td style="text-align:center;">
+                                    <span title="Belum" style="color:red;font-size:18px;font-weight:700;">❌</span>                                </td>
+                            </tr>
+                                                    <tr>
+                                <td>7</td>
+                                <td>MUHAMAD FAREZI</td>
+                                <td>Kelas 10</td>
+                                <td>
+                                <a href="#" class="btn-open-form-siswa" data-nama="MUHAMAD FAREZI" data-tingkat="Kelas 10" data-link="https://docs.google.com/forms/d/e/1FAIpQLSdcWCN7DA46NkGs-EvXSSJNJVkxsg2MQWzAAR53jNuX0jU69A/viewform?usp=sf_link&amp;entry.91861699=MUHAMAD+FAREZI&amp;entry.851575806=10646147&amp;entry.664715575=Laki-laki&amp;entry.1823044574=Islam&amp;entry.1842700653=0109503209&amp;entry.1775251487=Kab.+Muara+Enim+-+Prov.+Sumatera+Selatan" data-sekolah="SMAN 1 LUBAI ULU">
+                                    Buka Form
+                                </a></td>
+                                <td style="text-align:center;">
+                                    <span title="Belum" style="color:red;font-size:18px;font-weight:700;">❌</span>                                </td>
+                            </tr>
+                                                    <tr>
+                                <td>8</td>
+                                <td>NAURA ANNABILA</td>
+                                <td>Kelas 10</td>
+                                <td>
+                                <a href="#" class="btn-open-form-siswa" data-nama="NAURA ANNABILA" data-tingkat="Kelas 10" data-link="https://docs.google.com/forms/d/e/1FAIpQLSdcWCN7DA46NkGs-EvXSSJNJVkxsg2MQWzAAR53jNuX0jU69A/viewform?usp=sf_link&amp;entry.91861699=NAURA+ANNABILA&amp;entry.851575806=10646147&amp;entry.664715575=Perempuan&amp;entry.1823044574=Islam&amp;entry.1842700653=0107983254&amp;entry.1775251487=Kab.+Muara+Enim+-+Prov.+Sumatera+Selatan" data-sekolah="SMAN 1 LUBAI ULU">
+                                    Buka Form
+                                </a></td>
+                                <td style="text-align:center;">
+                                    <span title="Belum" style="color:red;font-size:18px;font-weight:700;">❌</span>                                </td>
+                            </tr>
+                                                    <tr>
+                                <td>9</td>
+                                <td>Naya Nursyifa</td>
+                                <td>Kelas 10</td>
+                                <td>
+                                <a href="#" class="btn-open-form-siswa" data-nama="Naya Nursyifa" data-tingkat="Kelas 10" data-link="https://docs.google.com/forms/d/e/1FAIpQLSdcWCN7DA46NkGs-EvXSSJNJVkxsg2MQWzAAR53jNuX0jU69A/viewform?usp=sf_link&amp;entry.91861699=Naya+Nursyifa&amp;entry.851575806=10646147&amp;entry.664715575=Perempuan&amp;entry.1823044574=Islam&amp;entry.1842700653=0108957133&amp;entry.1775251487=Kab.+Muara+Enim+-+Prov.+Sumatera+Selatan" data-sekolah="SMAN 1 LUBAI ULU">
+                                    Buka Form
+                                </a></td>
+                                <td style="text-align:center;">
+                                    <span title="Belum" style="color:red;font-size:18px;font-weight:700;">❌</span>                                </td>
+                            </tr>
+                                                    <tr>
+                                <td>10</td>
+                                <td>NIKEN DWI NIRMALASARI</td>
+                                <td>Kelas 10</td>
+                                <td>
+                                <a href="#" class="btn-open-form-siswa" data-nama="NIKEN DWI NIRMALASARI" data-tingkat="Kelas 10" data-link="https://docs.google.com/forms/d/e/1FAIpQLSdcWCN7DA46NkGs-EvXSSJNJVkxsg2MQWzAAR53jNuX0jU69A/viewform?usp=sf_link&amp;entry.91861699=NIKEN+DWI+NIRMALASARI&amp;entry.851575806=10646147&amp;entry.664715575=Perempuan&amp;entry.1823044574=Islam&amp;entry.1842700653=0104179163&amp;entry.1775251487=Kab.+Muara+Enim+-+Prov.+Sumatera+Selatan" data-sekolah="SMAN 1 LUBAI ULU">
+                                    Buka Form
+                                </a></td>
+                                <td style="text-align:center;">
+                                    <span title="Belum" style="color:red;font-size:18px;font-weight:700;">❌</span>                                </td>
+                            </tr>
+                                                    <tr>
+                                <td>11</td>
+                                <td>Rebil Putra Abel</td>
+                                <td>Kelas 10</td>
+                                <td>
+                                <a href="#" class="btn-open-form-siswa" data-nama="Rebil Putra Abel" data-tingkat="Kelas 10" data-link="https://docs.google.com/forms/d/e/1FAIpQLSdcWCN7DA46NkGs-EvXSSJNJVkxsg2MQWzAAR53jNuX0jU69A/viewform?usp=sf_link&amp;entry.91861699=Rebil+Putra+Abel&amp;entry.851575806=10646147&amp;entry.664715575=Laki-laki&amp;entry.1823044574=Islam&amp;entry.1842700653=0108318343&amp;entry.1775251487=Kab.+Muara+Enim+-+Prov.+Sumatera+Selatan" data-sekolah="SMAN 1 LUBAI ULU">
+                                    Buka Form
+                                </a></td>
+                                <td style="text-align:center;">
+                                    <span title="Belum" style="color:red;font-size:18px;font-weight:700;">❌</span>                                </td>
+                            </tr>
+                                                    <tr>
+                                <td>12</td>
+                                <td>SHAFA DHIYA ATHALIA NAJMUDIN</td>
+                                <td>Kelas 10</td>
+                                <td>
+                                <a href="#" class="btn-open-form-siswa" data-nama="SHAFA DHIYA ATHALIA NAJMUDIN" data-tingkat="Kelas 10" data-link="https://docs.google.com/forms/d/e/1FAIpQLSdcWCN7DA46NkGs-EvXSSJNJVkxsg2MQWzAAR53jNuX0jU69A/viewform?usp=sf_link&amp;entry.91861699=SHAFA+DHIYA+ATHALIA+NAJMUDIN&amp;entry.851575806=10646147&amp;entry.664715575=Perempuan&amp;entry.1823044574=Islam&amp;entry.1842700653=0101401330&amp;entry.1775251487=Kab.+Muara+Enim+-+Prov.+Sumatera+Selatan" data-sekolah="SMAN 1 LUBAI ULU">
+                                    Buka Form
+                                </a></td>
+                                <td style="text-align:center;">
+                                    <span title="Belum" style="color:red;font-size:18px;font-weight:700;">❌</span>                                </td>
+                            </tr>
+                                                    <tr>
+                                <td>13</td>
+                                <td>SHIREN NADINAH OLIV</td>
+                                <td>Kelas 10</td>
+                                <td>
+                                <a href="#" class="btn-open-form-siswa" data-nama="SHIREN NADINAH OLIV" data-tingkat="Kelas 10" data-link="https://docs.google.com/forms/d/e/1FAIpQLSdcWCN7DA46NkGs-EvXSSJNJVkxsg2MQWzAAR53jNuX0jU69A/viewform?usp=sf_link&amp;entry.91861699=SHIREN+NADINAH+OLIV&amp;entry.851575806=10646147&amp;entry.664715575=Perempuan&amp;entry.1823044574=Islam&amp;entry.1842700653=0105886191&amp;entry.1775251487=Kab.+Muara+Enim+-+Prov.+Sumatera+Selatan" data-sekolah="SMAN 1 LUBAI ULU">
+                                    Buka Form
+                                </a></td>
+                                <td style="text-align:center;">
+                                    <span title="Belum" style="color:red;font-size:18px;font-weight:700;">❌</span>                                </td>
+                            </tr>
+                                                    <tr>
+                                <td>14</td>
+                                <td>Shofiya Masayul Husna</td>
+                                <td>Kelas 10</td>
+                                <td>
+                                <a href="#" class="btn-open-form-siswa" data-nama="Shofiya Masayul Husna" data-tingkat="Kelas 10" data-link="https://docs.google.com/forms/d/e/1FAIpQLSdcWCN7DA46NkGs-EvXSSJNJVkxsg2MQWzAAR53jNuX0jU69A/viewform?usp=sf_link&amp;entry.91861699=Shofiya+Masayul+Husna&amp;entry.851575806=10646147&amp;entry.664715575=Perempuan&amp;entry.1823044574=Islam&amp;entry.1842700653=0101743537&amp;entry.1775251487=Kab.+Muara+Enim+-+Prov.+Sumatera+Selatan" data-sekolah="SMAN 1 LUBAI ULU">
+                                    Buka Form
+                                </a></td>
+                                <td style="text-align:center;">
+                                    <span title="Belum" style="color:red;font-size:18px;font-weight:700;">❌</span>                                </td>
+                            </tr>
+                                                    <tr>
+                                <td>15</td>
+                                <td>Abi Nasya</td>
+                                <td>Kelas 11</td>
+                                <td>
+                                <a href="#" class="btn-open-form-siswa" data-nama="Abi Nasya" data-tingkat="Kelas 11" data-link="https://docs.google.com/forms/d/e/1FAIpQLSdcWCN7DA46NkGs-EvXSSJNJVkxsg2MQWzAAR53jNuX0jU69A/viewform?usp=sf_link&amp;entry.91861699=Abi+Nasya&amp;entry.851575806=10646147&amp;entry.664715575=Laki-laki&amp;entry.1823044574=Islam&amp;entry.1842700653=0072783216&amp;entry.1775251487=Kab.+Muara+Enim+-+Prov.+Sumatera+Selatan" data-sekolah="SMAN 1 LUBAI ULU">
+                                    Buka Form
+                                </a></td>
+                                <td style="text-align:center;">
+                                    <span title="Belum" style="color:red;font-size:18px;font-weight:700;">❌</span>                                </td>
+                            </tr>
+                                                    <tr>
+                                <td>16</td>
+                                <td>DAVID RIZKI YULIANTO</td>
+                                <td>Kelas 11</td>
+                                <td>
+                                <a href="#" class="btn-open-form-siswa" data-nama="DAVID RIZKI YULIANTO" data-tingkat="Kelas 11" data-link="https://docs.google.com/forms/d/e/1FAIpQLSdcWCN7DA46NkGs-EvXSSJNJVkxsg2MQWzAAR53jNuX0jU69A/viewform?usp=sf_link&amp;entry.91861699=DAVID+RIZKI+YULIANTO&amp;entry.851575806=10646147&amp;entry.664715575=Laki-laki&amp;entry.1823044574=Islam&amp;entry.1842700653=0088388132&amp;entry.1775251487=Kab.+Muara+Enim+-+Prov.+Sumatera+Selatan" data-sekolah="SMAN 1 LUBAI ULU">
+                                    Buka Form
+                                </a></td>
+                                <td style="text-align:center;">
+                                    <span title="Belum" style="color:red;font-size:18px;font-weight:700;">❌</span>                                </td>
+                            </tr>
+                                                    <tr>
+                                <td>17</td>
+                                <td>DESRA SEKAR MELATI</td>
+                                <td>Kelas 11</td>
+                                <td>
+                                <a href="#" class="btn-open-form-siswa" data-nama="DESRA SEKAR MELATI" data-tingkat="Kelas 11" data-link="https://docs.google.com/forms/d/e/1FAIpQLSdcWCN7DA46NkGs-EvXSSJNJVkxsg2MQWzAAR53jNuX0jU69A/viewform?usp=sf_link&amp;entry.91861699=DESRA+SEKAR+MELATI&amp;entry.851575806=10646147&amp;entry.664715575=Perempuan&amp;entry.1823044574=Islam&amp;entry.1842700653=0086860330&amp;entry.1775251487=Kab.+Muara+Enim+-+Prov.+Sumatera+Selatan" data-sekolah="SMAN 1 LUBAI ULU">
+                                    Buka Form
+                                </a></td>
+                                <td style="text-align:center;">
+                                    <span title="Belum" style="color:red;font-size:18px;font-weight:700;">❌</span>                                </td>
+                            </tr>
+                                                    <tr>
+                                <td>18</td>
+                                <td>DEVI AZAHRA</td>
+                                <td>Kelas 11</td>
+                                <td>
+                                <a href="#" class="btn-open-form-siswa" data-nama="DEVI AZAHRA" data-tingkat="Kelas 11" data-link="https://docs.google.com/forms/d/e/1FAIpQLSdcWCN7DA46NkGs-EvXSSJNJVkxsg2MQWzAAR53jNuX0jU69A/viewform?usp=sf_link&amp;entry.91861699=DEVI+AZAHRA&amp;entry.851575806=10646147&amp;entry.664715575=Perempuan&amp;entry.1823044574=Islam&amp;entry.1842700653=0095848118&amp;entry.1775251487=Kab.+Muara+Enim+-+Prov.+Sumatera+Selatan" data-sekolah="SMAN 1 LUBAI ULU">
+                                    Buka Form
+                                </a></td>
+                                <td style="text-align:center;">
+                                    <span title="Belum" style="color:red;font-size:18px;font-weight:700;">❌</span>                                </td>
+                            </tr>
+                                                    <tr>
+                                <td>19</td>
+                                <td>DIYAH AYU LESTARI</td>
+                                <td>Kelas 11</td>
+                                <td>
+                                <a href="#" class="btn-open-form-siswa" data-nama="DIYAH AYU LESTARI" data-tingkat="Kelas 11" data-link="https://docs.google.com/forms/d/e/1FAIpQLSdcWCN7DA46NkGs-EvXSSJNJVkxsg2MQWzAAR53jNuX0jU69A/viewform?usp=sf_link&amp;entry.91861699=DIYAH+AYU+LESTARI&amp;entry.851575806=10646147&amp;entry.664715575=Perempuan&amp;entry.1823044574=Islam&amp;entry.1842700653=0099450734&amp;entry.1775251487=Kab.+Muara+Enim+-+Prov.+Sumatera+Selatan" data-sekolah="SMAN 1 LUBAI ULU">
+                                    Buka Form
+                                </a></td>
+                                <td style="text-align:center;">
+                                    <span title="Belum" style="color:red;font-size:18px;font-weight:700;">❌</span>                                </td>
+                            </tr>
+                                                    <tr>
+                                <td>20</td>
+                                <td>Jesika Putri Pratama</td>
+                                <td>Kelas 11</td>
+                                <td>
+                                <a href="#" class="btn-open-form-siswa" data-nama="Jesika Putri Pratama" data-tingkat="Kelas 11" data-link="https://docs.google.com/forms/d/e/1FAIpQLSdcWCN7DA46NkGs-EvXSSJNJVkxsg2MQWzAAR53jNuX0jU69A/viewform?usp=sf_link&amp;entry.91861699=Jesika+Putri+Pratama&amp;entry.851575806=10646147&amp;entry.664715575=Perempuan&amp;entry.1823044574=Islam&amp;entry.1842700653=0097818003&amp;entry.1775251487=Kab.+Muara+Enim+-+Prov.+Sumatera+Selatan" data-sekolah="SMAN 1 LUBAI ULU">
+                                    Buka Form
+                                </a></td>
+                                <td style="text-align:center;">
+                                    <span title="Belum" style="color:red;font-size:18px;font-weight:700;">❌</span>                                </td>
+                            </tr>
+                                                    <tr>
+                                <td>21</td>
+                                <td>JESTINE ANANDA TRI TAMA</td>
+                                <td>Kelas 11</td>
+                                <td>
+                                <a href="#" class="btn-open-form-siswa" data-nama="JESTINE ANANDA TRI TAMA" data-tingkat="Kelas 11" data-link="https://docs.google.com/forms/d/e/1FAIpQLSdcWCN7DA46NkGs-EvXSSJNJVkxsg2MQWzAAR53jNuX0jU69A/viewform?usp=sf_link&amp;entry.91861699=JESTINE+ANANDA+TRI+TAMA&amp;entry.851575806=10646147&amp;entry.664715575=Laki-laki&amp;entry.1823044574=Islam&amp;entry.1842700653=0093594654&amp;entry.1775251487=Kab.+Muara+Enim+-+Prov.+Sumatera+Selatan" data-sekolah="SMAN 1 LUBAI ULU">
+                                    Buka Form
+                                </a></td>
+                                <td style="text-align:center;">
+                                    <span title="Belum" style="color:red;font-size:18px;font-weight:700;">❌</span>                                </td>
+                            </tr>
+                                                    <tr>
+                                <td>22</td>
+                                <td>LIA ANDINI SAPITRI</td>
+                                <td>Kelas 11</td>
+                                <td>
+                                <a href="#" class="btn-open-form-siswa" data-nama="LIA ANDINI SAPITRI" data-tingkat="Kelas 11" data-link="https://docs.google.com/forms/d/e/1FAIpQLSdcWCN7DA46NkGs-EvXSSJNJVkxsg2MQWzAAR53jNuX0jU69A/viewform?usp=sf_link&amp;entry.91861699=LIA+ANDINI+SAPITRI&amp;entry.851575806=10646147&amp;entry.664715575=Perempuan&amp;entry.1823044574=Islam&amp;entry.1842700653=0056633345&amp;entry.1775251487=Kab.+Muara+Enim+-+Prov.+Sumatera+Selatan" data-sekolah="SMAN 1 LUBAI ULU">
+                                    Buka Form
+                                </a></td>
+                                <td style="text-align:center;">
+                                    <span title="Belum" style="color:red;font-size:18px;font-weight:700;">❌</span>                                </td>
+                            </tr>
+                                                    <tr>
+                                <td>23</td>
+                                <td>LIDIA MIKOLA</td>
+                                <td>Kelas 11</td>
+                                <td>
+                                <a href="#" class="btn-open-form-siswa" data-nama="LIDIA MIKOLA" data-tingkat="Kelas 11" data-link="https://docs.google.com/forms/d/e/1FAIpQLSdcWCN7DA46NkGs-EvXSSJNJVkxsg2MQWzAAR53jNuX0jU69A/viewform?usp=sf_link&amp;entry.91861699=LIDIA+MIKOLA&amp;entry.851575806=10646147&amp;entry.664715575=Perempuan&amp;entry.1823044574=Islam&amp;entry.1842700653=0082966092&amp;entry.1775251487=Kab.+Muara+Enim+-+Prov.+Sumatera+Selatan" data-sekolah="SMAN 1 LUBAI ULU">
+                                    Buka Form
+                                </a></td>
+                                <td style="text-align:center;">
+                                    <span title="Belum" style="color:red;font-size:18px;font-weight:700;">❌</span>                                </td>
+                            </tr>
+                                                    <tr>
+                                <td>24</td>
+                                <td>Marisa Dela Puspita</td>
+                                <td>Kelas 11</td>
+                                <td>
+                                <a href="#" class="btn-open-form-siswa" data-nama="Marisa Dela Puspita" data-tingkat="Kelas 11" data-link="https://docs.google.com/forms/d/e/1FAIpQLSdcWCN7DA46NkGs-EvXSSJNJVkxsg2MQWzAAR53jNuX0jU69A/viewform?usp=sf_link&amp;entry.91861699=Marisa+Dela+Puspita&amp;entry.851575806=10646147&amp;entry.664715575=Perempuan&amp;entry.1823044574=Islam&amp;entry.1842700653=0083655825&amp;entry.1775251487=Kab.+Muara+Enim+-+Prov.+Sumatera+Selatan" data-sekolah="SMAN 1 LUBAI ULU">
+                                    Buka Form
+                                </a></td>
+                                <td style="text-align:center;">
+                                    <span title="Belum" style="color:red;font-size:18px;font-weight:700;">❌</span>                                </td>
+                            </tr>
+                                                    <tr>
+                                <td>25</td>
+                                <td>MELFINA ZHAFIRAH</td>
+                                <td>Kelas 11</td>
+                                <td>
+                                <a href="#" class="btn-open-form-siswa" data-nama="MELFINA ZHAFIRAH" data-tingkat="Kelas 11" data-link="https://docs.google.com/forms/d/e/1FAIpQLSdcWCN7DA46NkGs-EvXSSJNJVkxsg2MQWzAAR53jNuX0jU69A/viewform?usp=sf_link&amp;entry.91861699=MELFINA+ZHAFIRAH&amp;entry.851575806=10646147&amp;entry.664715575=Perempuan&amp;entry.1823044574=Islam&amp;entry.1842700653=0091814627&amp;entry.1775251487=Kab.+Muara+Enim+-+Prov.+Sumatera+Selatan" data-sekolah="SMAN 1 LUBAI ULU">
+                                    Buka Form
+                                </a></td>
+                                <td style="text-align:center;">
+                                    <span title="Belum" style="color:red;font-size:18px;font-weight:700;">❌</span>                                </td>
+                            </tr>
+                                                    <tr>
+                                <td>26</td>
+                                <td>MUHAMAD PALENDRY</td>
+                                <td>Kelas 11</td>
+                                <td>
+                                <a href="#" class="btn-open-form-siswa" data-nama="MUHAMAD PALENDRY" data-tingkat="Kelas 11" data-link="https://docs.google.com/forms/d/e/1FAIpQLSdcWCN7DA46NkGs-EvXSSJNJVkxsg2MQWzAAR53jNuX0jU69A/viewform?usp=sf_link&amp;entry.91861699=MUHAMAD+PALENDRY&amp;entry.851575806=10646147&amp;entry.664715575=Laki-laki&amp;entry.1823044574=Islam&amp;entry.1842700653=3096332111&amp;entry.1775251487=Kab.+Muara+Enim+-+Prov.+Sumatera+Selatan" data-sekolah="SMAN 1 LUBAI ULU">
+                                    Buka Form
+                                </a></td>
+                                <td style="text-align:center;">
+                                    <span title="Belum" style="color:red;font-size:18px;font-weight:700;">❌</span>                                </td>
+                            </tr>
+                                                    <tr>
+                                <td>27</td>
+                                <td>MUHAMMAD AZKA ASFIYA</td>
+                                <td>Kelas 11</td>
+                                <td>
+                                <a href="#" class="btn-open-form-siswa" data-nama="MUHAMMAD AZKA ASFIYA" data-tingkat="Kelas 11" data-link="https://docs.google.com/forms/d/e/1FAIpQLSdcWCN7DA46NkGs-EvXSSJNJVkxsg2MQWzAAR53jNuX0jU69A/viewform?usp=sf_link&amp;entry.91861699=MUHAMMAD+AZKA+ASFIYA&amp;entry.851575806=10646147&amp;entry.664715575=Laki-laki&amp;entry.1823044574=Islam&amp;entry.1842700653=0095259394&amp;entry.1775251487=Kab.+Muara+Enim+-+Prov.+Sumatera+Selatan" data-sekolah="SMAN 1 LUBAI ULU">
+                                    Buka Form
+                                </a></td>
+                                <td style="text-align:center;">
+                                    <span title="Belum" style="color:red;font-size:18px;font-weight:700;">❌</span>                                </td>
+                            </tr>
+                                                    <tr>
+                                <td>28</td>
+                                <td>PITRI ANDAYANI</td>
+                                <td>Kelas 11</td>
+                                <td>
+                                <a href="#" class="btn-open-form-siswa" data-nama="PITRI ANDAYANI" data-tingkat="Kelas 11" data-link="https://docs.google.com/forms/d/e/1FAIpQLSdcWCN7DA46NkGs-EvXSSJNJVkxsg2MQWzAAR53jNuX0jU69A/viewform?usp=sf_link&amp;entry.91861699=PITRI+ANDAYANI&amp;entry.851575806=10646147&amp;entry.664715575=Perempuan&amp;entry.1823044574=Islam&amp;entry.1842700653=3085540871&amp;entry.1775251487=Kab.+Muara+Enim+-+Prov.+Sumatera+Selatan" data-sekolah="SMAN 1 LUBAI ULU">
+                                    Buka Form
+                                </a></td>
+                                <td style="text-align:center;">
+                                    <span title="Belum" style="color:red;font-size:18px;font-weight:700;">❌</span>                                </td>
+                            </tr>
+                                                    <tr>
+                                <td>29</td>
+                                <td>REVANO AGUSTINUS</td>
+                                <td>Kelas 11</td>
+                                <td>
+                                <a href="#" class="btn-open-form-siswa" data-nama="REVANO AGUSTINUS" data-tingkat="Kelas 11" data-link="https://docs.google.com/forms/d/e/1FAIpQLSdcWCN7DA46NkGs-EvXSSJNJVkxsg2MQWzAAR53jNuX0jU69A/viewform?usp=sf_link&amp;entry.91861699=REVANO+AGUSTINUS&amp;entry.851575806=10646147&amp;entry.664715575=Laki-laki&amp;entry.1823044574=Islam&amp;entry.1842700653=0094147703&amp;entry.1775251487=Kab.+Muara+Enim+-+Prov.+Sumatera+Selatan" data-sekolah="SMAN 1 LUBAI ULU">
+                                    Buka Form
+                                </a></td>
+                                <td style="text-align:center;">
+                                    <span title="Belum" style="color:red;font-size:18px;font-weight:700;">❌</span>                                </td>
+                            </tr>
+                                                    <tr>
+                                <td>30</td>
+                                <td>RHAINDIKA HERDIAN SYAPUTRA</td>
+                                <td>Kelas 11</td>
+                                <td>
+                                <a href="#" class="btn-open-form-siswa" data-nama="RHAINDIKA HERDIAN SYAPUTRA" data-tingkat="Kelas 11" data-link="https://docs.google.com/forms/d/e/1FAIpQLSdcWCN7DA46NkGs-EvXSSJNJVkxsg2MQWzAAR53jNuX0jU69A/viewform?usp=sf_link&amp;entry.91861699=RHAINDIKA+HERDIAN+SYAPUTRA&amp;entry.851575806=10646147&amp;entry.664715575=Laki-laki&amp;entry.1823044574=Islam&amp;entry.1842700653=0074696329&amp;entry.1775251487=Kab.+Muara+Enim+-+Prov.+Sumatera+Selatan" data-sekolah="SMAN 1 LUBAI ULU">
+                                    Buka Form
+                                </a></td>
+                                <td style="text-align:center;">
+                                    <span title="Belum" style="color:red;font-size:18px;font-weight:700;">❌</span>                                </td>
+                            </tr>
+                                                    <tr>
+                                <td>31</td>
+                                <td>RINA YULINDA PUTRI</td>
+                                <td>Kelas 11</td>
+                                <td>
+                                <a href="#" class="btn-open-form-siswa" data-nama="RINA YULINDA PUTRI" data-tingkat="Kelas 11" data-link="https://docs.google.com/forms/d/e/1FAIpQLSdcWCN7DA46NkGs-EvXSSJNJVkxsg2MQWzAAR53jNuX0jU69A/viewform?usp=sf_link&amp;entry.91861699=RINA+YULINDA+PUTRI&amp;entry.851575806=10646147&amp;entry.664715575=Perempuan&amp;entry.1823044574=Islam&amp;entry.1842700653=0099626019&amp;entry.1775251487=Kab.+Muara+Enim+-+Prov.+Sumatera+Selatan" data-sekolah="SMAN 1 LUBAI ULU">
+                                    Buka Form
+                                </a></td>
+                                <td style="text-align:center;">
+                                    <span title="Belum" style="color:red;font-size:18px;font-weight:700;">❌</span>                                </td>
+                            </tr>
+                                                    <tr>
+                                <td>32</td>
+                                <td>YOGA KURNIAWAN</td>
+                                <td>Kelas 11</td>
+                                <td>
+                                <a href="#" class="btn-open-form-siswa" data-nama="YOGA KURNIAWAN" data-tingkat="Kelas 11" data-link="https://docs.google.com/forms/d/e/1FAIpQLSdcWCN7DA46NkGs-EvXSSJNJVkxsg2MQWzAAR53jNuX0jU69A/viewform?usp=sf_link&amp;entry.91861699=YOGA+KURNIAWAN&amp;entry.851575806=10646147&amp;entry.664715575=Laki-laki&amp;entry.1823044574=Islam&amp;entry.1842700653=0083140504&amp;entry.1775251487=Kab.+Muara+Enim+-+Prov.+Sumatera+Selatan" data-sekolah="SMAN 1 LUBAI ULU">
+                                    Buka Form
+                                </a></td>
+                                <td style="text-align:center;">
+                                    <span title="Belum" style="color:red;font-size:18px;font-weight:700;">❌</span>                                </td>
+                            </tr>
+                                                    <tr>
+                                <td>33</td>
+                                <td>Yolin Septia Mauka</td>
+                                <td>Kelas 11</td>
+                                <td>
+                                <a href="#" class="btn-open-form-siswa" data-nama="Yolin Septia Mauka" data-tingkat="Kelas 11" data-link="https://docs.google.com/forms/d/e/1FAIpQLSdcWCN7DA46NkGs-EvXSSJNJVkxsg2MQWzAAR53jNuX0jU69A/viewform?usp=sf_link&amp;entry.91861699=Yolin+Septia+Mauka&amp;entry.851575806=10646147&amp;entry.664715575=Perempuan&amp;entry.1823044574=Islam&amp;entry.1842700653=0095577372&amp;entry.1775251487=Kab.+Muara+Enim+-+Prov.+Sumatera+Selatan" data-sekolah="SMAN 1 LUBAI ULU">
+                                    Buka Form
+                                </a></td>
+                                <td style="text-align:center;">
+                                    <span title="Belum" style="color:red;font-size:18px;font-weight:700;">❌</span>                                </td>
+                            </tr>
+                                                    <tr>
+                                <td>34</td>
+                                <td>Bima Sadewa</td>
+                                <td>Kelas 12</td>
+                                <td>
+                                <a href="#" class="btn-open-form-siswa" data-nama="Bima Sadewa" data-tingkat="Kelas 12" data-link="https://docs.google.com/forms/d/e/1FAIpQLSdcWCN7DA46NkGs-EvXSSJNJVkxsg2MQWzAAR53jNuX0jU69A/viewform?usp=sf_link&amp;entry.91861699=Bima+Sadewa&amp;entry.851575806=10646147&amp;entry.664715575=Laki-laki&amp;entry.1823044574=Islam&amp;entry.1842700653=0084009848&amp;entry.1775251487=Kab.+Muara+Enim+-+Prov.+Sumatera+Selatan" data-sekolah="SMAN 1 LUBAI ULU">
+                                    Buka Form
+                                </a></td>
+                                <td style="text-align:center;">
+                                    <span title="Belum" style="color:red;font-size:18px;font-weight:700;">❌</span>                                </td>
+                            </tr>
+                                                    <tr>
+                                <td>35</td>
+                                <td>CESILLIA SILVANI</td>
+                                <td>Kelas 12</td>
+                                <td>
+                                <a href="#" class="btn-open-form-siswa" data-nama="CESILLIA SILVANI" data-tingkat="Kelas 12" data-link="https://docs.google.com/forms/d/e/1FAIpQLSdcWCN7DA46NkGs-EvXSSJNJVkxsg2MQWzAAR53jNuX0jU69A/viewform?usp=sf_link&amp;entry.91861699=CESILLIA+SILVANI&amp;entry.851575806=10646147&amp;entry.664715575=Perempuan&amp;entry.1823044574=Islam&amp;entry.1842700653=0074646464&amp;entry.1775251487=Kab.+Muara+Enim+-+Prov.+Sumatera+Selatan" data-sekolah="SMAN 1 LUBAI ULU">
+                                    Buka Form
+                                </a></td>
+                                <td style="text-align:center;">
+                                    <span title="Belum" style="color:red;font-size:18px;font-weight:700;">❌</span>                                </td>
+                            </tr>
+                                                    <tr>
+                                <td>36</td>
+                                <td>HUSNUL RAHMAN</td>
+                                <td>Kelas 12</td>
+                                <td>
+                                <a href="#" class="btn-open-form-siswa" data-nama="HUSNUL RAHMAN" data-tingkat="Kelas 12" data-link="https://docs.google.com/forms/d/e/1FAIpQLSdcWCN7DA46NkGs-EvXSSJNJVkxsg2MQWzAAR53jNuX0jU69A/viewform?usp=sf_link&amp;entry.91861699=HUSNUL+RAHMAN&amp;entry.851575806=10646147&amp;entry.664715575=Laki-laki&amp;entry.1823044574=Islam&amp;entry.1842700653=0084230431&amp;entry.1775251487=Kab.+Muara+Enim+-+Prov.+Sumatera+Selatan" data-sekolah="SMAN 1 LUBAI ULU">
+                                    Buka Form
+                                </a></td>
+                                <td style="text-align:center;">
+                                    <span title="Belum" style="color:red;font-size:18px;font-weight:700;">❌</span>                                </td>
+                            </tr>
+                                                    <tr>
+                                <td>37</td>
+                                <td>Idodi Efran Pratama</td>
+                                <td>Kelas 12</td>
+                                <td>
+                                <a href="#" class="btn-open-form-siswa" data-nama="Idodi Efran Pratama" data-tingkat="Kelas 12" data-link="https://docs.google.com/forms/d/e/1FAIpQLSdcWCN7DA46NkGs-EvXSSJNJVkxsg2MQWzAAR53jNuX0jU69A/viewform?usp=sf_link&amp;entry.91861699=Idodi+Efran+Pratama&amp;entry.851575806=10646147&amp;entry.664715575=Laki-laki&amp;entry.1823044574=Islam&amp;entry.1842700653=0082735520&amp;entry.1775251487=Kab.+Muara+Enim+-+Prov.+Sumatera+Selatan" data-sekolah="SMAN 1 LUBAI ULU">
+                                    Buka Form
+                                </a></td>
+                                <td style="text-align:center;">
+                                    <span title="Belum" style="color:red;font-size:18px;font-weight:700;">❌</span>                                </td>
+                            </tr>
+                                                    <tr>
+                                <td>38</td>
+                                <td>IQBAL SETIA RAMADHAN</td>
+                                <td>Kelas 12</td>
+                                <td>
+                                <a href="#" class="btn-open-form-siswa" data-nama="IQBAL SETIA RAMADHAN" data-tingkat="Kelas 12" data-link="https://docs.google.com/forms/d/e/1FAIpQLSdcWCN7DA46NkGs-EvXSSJNJVkxsg2MQWzAAR53jNuX0jU69A/viewform?usp=sf_link&amp;entry.91861699=IQBAL+SETIA+RAMADHAN&amp;entry.851575806=10646147&amp;entry.664715575=Laki-laki&amp;entry.1823044574=Islam&amp;entry.1842700653=0077974607&amp;entry.1775251487=Kab.+Muara+Enim+-+Prov.+Sumatera+Selatan" data-sekolah="SMAN 1 LUBAI ULU">
+                                    Buka Form
+                                </a></td>
+                                <td style="text-align:center;">
+                                    <span title="Belum" style="color:red;font-size:18px;font-weight:700;">❌</span>                                </td>
+                            </tr>
+                                                    <tr>
+                                <td>39</td>
+                                <td>Muhamad Fahri</td>
+                                <td>Kelas 12</td>
+                                <td>
+                                <a href="#" class="btn-open-form-siswa" data-nama="Muhamad Fahri" data-tingkat="Kelas 12" data-link="https://docs.google.com/forms/d/e/1FAIpQLSdcWCN7DA46NkGs-EvXSSJNJVkxsg2MQWzAAR53jNuX0jU69A/viewform?usp=sf_link&amp;entry.91861699=Muhamad+Fahri&amp;entry.851575806=10646147&amp;entry.664715575=Laki-laki&amp;entry.1823044574=Islam&amp;entry.1842700653=0082584339&amp;entry.1775251487=Kab.+Muara+Enim+-+Prov.+Sumatera+Selatan" data-sekolah="SMAN 1 LUBAI ULU">
+                                    Buka Form
+                                </a></td>
+                                <td style="text-align:center;">
+                                    <span title="Belum" style="color:red;font-size:18px;font-weight:700;">❌</span>                                </td>
+                            </tr>
+                                                    <tr>
+                                <td>40</td>
+                                <td>Muhammad Arbangin</td>
+                                <td>Kelas 12</td>
+                                <td>
+                                <a href="#" class="btn-open-form-siswa" data-nama="Muhammad Arbangin" data-tingkat="Kelas 12" data-link="https://docs.google.com/forms/d/e/1FAIpQLSdcWCN7DA46NkGs-EvXSSJNJVkxsg2MQWzAAR53jNuX0jU69A/viewform?usp=sf_link&amp;entry.91861699=Muhammad+Arbangin&amp;entry.851575806=10646147&amp;entry.664715575=Laki-laki&amp;entry.1823044574=Islam&amp;entry.1842700653=0087972250&amp;entry.1775251487=Kab.+Muara+Enim+-+Prov.+Sumatera+Selatan" data-sekolah="SMAN 1 LUBAI ULU">
+                                    Buka Form
+                                </a></td>
+                                <td style="text-align:center;">
+                                    <span title="Belum" style="color:red;font-size:18px;font-weight:700;">❌</span>                                </td>
+                            </tr>
+                                                    <tr>
+                                <td>41</td>
+                                <td>Muhammad Dzaki Januar</td>
+                                <td>Kelas 12</td>
+                                <td>
+                                <a href="#" class="btn-open-form-siswa" data-nama="Muhammad Dzaki Januar" data-tingkat="Kelas 12" data-link="https://docs.google.com/forms/d/e/1FAIpQLSdcWCN7DA46NkGs-EvXSSJNJVkxsg2MQWzAAR53jNuX0jU69A/viewform?usp=sf_link&amp;entry.91861699=Muhammad+Dzaki+Januar&amp;entry.851575806=10646147&amp;entry.664715575=Laki-laki&amp;entry.1823044574=Islam&amp;entry.1842700653=0087988257&amp;entry.1775251487=Kab.+Muara+Enim+-+Prov.+Sumatera+Selatan" data-sekolah="SMAN 1 LUBAI ULU">
+                                    Buka Form
+                                </a></td>
+                                <td style="text-align:center;">
+                                    <span title="Belum" style="color:red;font-size:18px;font-weight:700;">❌</span>                                </td>
+                            </tr>
+                                                    <tr>
+                                <td>42</td>
+                                <td>RAGIEL HIDAYAT</td>
+                                <td>Kelas 12</td>
+                                <td>
+                                <a href="#" class="btn-open-form-siswa" data-nama="RAGIEL HIDAYAT" data-tingkat="Kelas 12" data-link="https://docs.google.com/forms/d/e/1FAIpQLSdcWCN7DA46NkGs-EvXSSJNJVkxsg2MQWzAAR53jNuX0jU69A/viewform?usp=sf_link&amp;entry.91861699=RAGIEL+HIDAYAT&amp;entry.851575806=10646147&amp;entry.664715575=Laki-laki&amp;entry.1823044574=Islam&amp;entry.1842700653=0089376001&amp;entry.1775251487=Kab.+Muara+Enim+-+Prov.+Sumatera+Selatan" data-sekolah="SMAN 1 LUBAI ULU">
+                                    Buka Form
+                                </a></td>
+                                <td style="text-align:center;">
+                                    <span title="Belum" style="color:red;font-size:18px;font-weight:700;">❌</span>                                </td>
+                            </tr>
+                                                    <tr>
+                                <td>43</td>
+                                <td>Reva Destria Valentina</td>
+                                <td>Kelas 12</td>
+                                <td>
+                                <a href="#" class="btn-open-form-siswa" data-nama="Reva Destria Valentina" data-tingkat="Kelas 12" data-link="https://docs.google.com/forms/d/e/1FAIpQLSdcWCN7DA46NkGs-EvXSSJNJVkxsg2MQWzAAR53jNuX0jU69A/viewform?usp=sf_link&amp;entry.91861699=Reva+Destria+Valentina&amp;entry.851575806=10646147&amp;entry.664715575=Perempuan&amp;entry.1823044574=Islam&amp;entry.1842700653=0067903401&amp;entry.1775251487=Kab.+Muara+Enim+-+Prov.+Sumatera+Selatan" data-sekolah="SMAN 1 LUBAI ULU">
+                                    Buka Form
+                                </a></td>
+                                <td style="text-align:center;">
+                                    <span title="Belum" style="color:red;font-size:18px;font-weight:700;">❌</span>                                </td>
+                            </tr>
+                                                    <tr>
+                                <td>44</td>
+                                <td>WITA PERMATA SARI</td>
+                                <td>Kelas 12</td>
+                                <td>
+                                <a href="#" class="btn-open-form-siswa" data-nama="WITA PERMATA SARI" data-tingkat="Kelas 12" data-link="https://docs.google.com/forms/d/e/1FAIpQLSdcWCN7DA46NkGs-EvXSSJNJVkxsg2MQWzAAR53jNuX0jU69A/viewform?usp=sf_link&amp;entry.91861699=WITA+PERMATA+SARI&amp;entry.851575806=10646147&amp;entry.664715575=Perempuan&amp;entry.1823044574=Islam&amp;entry.1842700653=0082062676&amp;entry.1775251487=Kab.+Muara+Enim+-+Prov.+Sumatera+Selatan" data-sekolah="SMAN 1 LUBAI ULU">
+                                    Buka Form
+                                </a></td>
+                                <td style="text-align:center;">
+                                    <span title="Belum" style="color:red;font-size:18px;font-weight:700;">❌</span>                                </td>
+                            </tr>
+                                                    <tr>
+                                <td>45</td>
+                                <td>Yoga Ramadhan</td>
+                                <td>Kelas 12</td>
+                                <td>
+                                <a href="#" class="btn-open-form-siswa" data-nama="Yoga Ramadhan" data-tingkat="Kelas 12" data-link="https://docs.google.com/forms/d/e/1FAIpQLSdcWCN7DA46NkGs-EvXSSJNJVkxsg2MQWzAAR53jNuX0jU69A/viewform?usp=sf_link&amp;entry.91861699=Yoga+Ramadhan&amp;entry.851575806=10646147&amp;entry.664715575=Laki-laki&amp;entry.1823044574=Islam&amp;entry.1842700653=0081369017&amp;entry.1775251487=Kab.+Muara+Enim+-+Prov.+Sumatera+Selatan" data-sekolah="SMAN 1 LUBAI ULU">
+                                    Buka Form
+                                </a></td>
+                                <td style="text-align:center;">
+                                    <span title="Belum" style="color:red;font-size:18px;font-weight:700;">❌</span>                                </td>
+                            </tr>
+                                            </tbody>
+                </table>
+                        
+    <div class="footer">
+        © 2025 Puspeka - Kemendikdasmen
+    </div>
+</div>
+
+
+<!-- Modal Kepala Satuan Pendidikan -->
+    <div id="modal-kepsek" class="modal-overlay">
+        <div class="modal-box">
+            <h3>Form Kepala Satuan Pendidikan</h3>
+            <div class="modal-content">
+                <div>
+                    <div class="modal-label">Sekolah</div><span id="modal-sekolah-ks"></span>
+                </div>
+            </div>
+            <div class="modal-btn-area">
+                <button id="btn-ppkpsp" class="modal-btn btn-lanjut btn-kepsek">Form PPKPSP</button>
+                <button id="btn-bbang" class="modal-btn btn-kepsek" style="background:#2a9d8f;color:#fff;">Form BBANG-IK</button>
+            </div>
+            <div style="margin-top:15px;">
+                <button id="btn-batal-ks" class="modal-btn btn-batal">Batal</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Konfirmasi -->
+    <div id="modal-konfirmasi" style="display: none;">
+        <div class="modal-box">
+            <h3>Konfirmasi Responden</h3>
+
+            <div class="modal-content">
+                <div>
+                    <div class="label">Sekolah</div>
+                    <span id="modal-sekolah">SMAN 1 LUBAI ULU</span>
+                </div>
+                <div>
+                    <div class="label">Nama</div>
+                    <span id="modal-nama">MERA AININA ADZRO ALYANI</span>
+                </div>
+                <div>
+                    <div class="label">Tingkat</div>
+                    <span id="modal-tingkat">Kelas 10</span>
+                </div>
+            </div>
+
+            <p class="konfirmasi-teks">
+                                    Pastikan identitas <strong>namamu</strong> sudah benar sebelum melanjutkan mengisi survei.
+                    Silakan klik pada box untuk centang dan <strong>lanjut ke form</strong>.
+                            </p>
+
+            <div class="cekbox-area">
+                <input type="checkbox" id="cek-konfirmasi">
+                <label for="cek-konfirmasi">Saya telah memastikan identitas saya benar</label>
+            </div>
+
+            <div class="btn-area">
+                <button id="btn-batal">Batal</button>
+                <button id="btn-lanjut">Lanjut ke Form</button>
+            </div>
+        </div>
+    </div>
+
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            // ===== Modal Konfirmasi untuk Siswa / Ortu =====
+            const modal = document.getElementById("modal-konfirmasi");
+            const btnLanjut = document.getElementById("btn-lanjut");
+            const btnBatal = document.getElementById("btn-batal");
+            const spanNama = document.getElementById("modal-nama");
+            const spanTingkat = document.getElementById("modal-tingkat");
+            const spanSekolah = document.getElementById("modal-sekolah");
+            const cekKonfirmasi = document.getElementById("cek-konfirmasi");
+
+            let targetLink = "";
+
+            // Tangkap semua tombol pembuka form siswa atau ortu
+            document.querySelectorAll(".btn-open-form, .btn-open-form-siswa").forEach(btn => {
+                btn.addEventListener("click", function(e) {
+                    e.preventDefault();
+
+                    // Isi konten modal
+                    spanNama.textContent = this.dataset.nama || "-";
+                    spanTingkat.textContent = this.dataset.tingkat || "-";
+                    spanSekolah.textContent = this.dataset.sekolah || "-";
+                    targetLink = this.dataset.link;
+
+                    // Reset modal
+                    cekKonfirmasi.checked = false;
+                    btnLanjut.disabled = true;
+                    modal.style.display = "flex";
+                });
+            });
+
+            // Centang konfirmasi baru boleh lanjut
+            cekKonfirmasi.addEventListener("change", function() {
+                btnLanjut.disabled = !this.checked;
+            });
+
+            // Tombol batal tutup modal
+            btnBatal.addEventListener("click", function() {
+                modal.style.display = "none";
+                targetLink = "";
+            });
+
+            // Tombol lanjut buka form di tab baru
+            btnLanjut.addEventListener("click", function() {
+                if (targetLink && cekKonfirmasi.checked) {
+                    window.open(targetLink, "_blank");
+                }
+                modal.style.display = "none";
+            });
+
+            // Klik area luar modal untuk tutup
+            modal.addEventListener("click", function(e) {
+                if (e.target === modal) {
+                    modal.style.display = "none";
+                }
+            });
+
+            // ===== Modal Kepala Satuan Pendidikan =====
+            const modalKS = document.getElementById("modal-kepsek");
+            const btnBatalKS = document.getElementById("btn-batal-ks");
+            const btnPPKPSP = document.getElementById("btn-ppkpsp");
+            const btnBBANG = document.getElementById("btn-bbang");
+            const spanSekolahKS = document.getElementById("modal-sekolah-ks");
+
+            let linkPPKPSP = "";
+            let linkBBANG = "";
+
+            // Buka modal kepala sekolah
+            document.querySelectorAll(".btn-open-form-ks").forEach(btn => {
+                btn.addEventListener("click", e => {
+                    e.preventDefault();
+                    spanSekolahKS.textContent = btn.dataset.sekolah;
+
+                    linkPPKPSP = btn.dataset.linkPpkpsp;
+                    linkBBANG = btn.dataset.linkBbang;
+
+                    // Reset semua tombol ke aktif
+                    [btnPPKPSP, btnBBANG].forEach(el => {
+                        el.removeAttribute("disabled");
+                        el.classList.remove("disabled");
+                        el.style.opacity = "1";
+                        el.title = "";
+                    });
+
+                    // Jika link kosong / '#' maka disable
+                    if (!linkPPKPSP || linkPPKPSP === "#") {
+                        btnPPKPSP.setAttribute("disabled", true);
+                        btnPPKPSP.classList.add("disabled");
+                        btnPPKPSP.style.opacity = "0.6";
+                        btnPPKPSP.title = "Form belum tersedia";
+                    }
+
+                    if (!linkBBANG || linkBBANG === "#") {
+                        btnBBANG.setAttribute("disabled", true);
+                        btnBBANG.classList.add("disabled");
+                        btnBBANG.style.opacity = "0.6";
+                        btnBBANG.title = "Form belum tersedia";
+                    }
+
+                    modalKS.style.display = "flex";
+                });
+            });
+
+            // Tombol batal modal KS
+            btnBatalKS.onclick = () => modalKS.style.display = "none";
+
+            // Tombol lanjut modal KS
+            btnPPKPSP.onclick = () => {
+                if (linkPPKPSP && linkPPKPSP !== "#") {
+                    window.open(linkPPKPSP, "_blank");
+                }
+                modalKS.style.display = "none";
+            };
+
+            btnBBANG.onclick = () => {
+                if (linkBBANG && linkBBANG !== "#") {
+                    window.open(linkBBANG, "_blank");
+                }
+                modalKS.style.display = "none";
+            };
+
+            // Klik luar modal KS untuk menutup
+            modalKS.onclick = e => {
+                if (e.target === modalKS) modalKS.style.display = "none";
+            };
+        });
+    </script>
+
+
+
+    <script>
+        // feather.replace()
+    </script>
+
+
+
+
+
+<script>
+    function showmenu2() {
+        var x = document.getElementById("imenu2");
+        if (x.style.display == "none") {
+            x.style.display = "block";
+        } else {
+            x.style.display = "none";
+        }
+    }
+
+    function showmenu3() {
+        var x = document.getElementById("imenu3");
+        if (x.style.display == "none") {
+            x.style.display = "block";
+        } else {
+            x.style.display = "none";
+        }
+    }
+</script>
+</body></html>
